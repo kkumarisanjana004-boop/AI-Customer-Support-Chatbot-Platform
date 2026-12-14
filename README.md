@@ -1,93 +1,117 @@
-# 🤖 AI-Powered Customer Support Assistant
+# AI-Powered Customer Support Assistant
 
-An end-to-end customer support chatbot that answers questions from a knowledge base using **TF-IDF retrieval (RAG)**, detects **customer sentiment**, **escalates** unhappy or unanswerable cases to a human by creating **tickets**, and shows live **conversation insights** in a Streamlit dashboard.
+A Streamlit customer-support chatbot portfolio project. It searches a local FAQ knowledge base with TF-IDF and cosine similarity, estimates sentiment with a small rule-based lexicon, and creates SQLite tickets when a customer requests a human agent, the query has low retrieval confidence, or sentiment is strongly negative.
 
-It works **out of the box with no API key** (retrieval-only mode). Add an Anthropic API key to switch on LLM-generated, context-grounded answers.
+The app runs in **retrieval-only mode without an API key**. An optional Anthropic integration can generate responses grounded in retrieved FAQ context.
 
-## ✨ Features
-- **Knowledge-base retrieval** – TF-IDF + cosine similarity over 20 FAQs (orders, shipping, returns, payments, account, products, technical)
-- **Optional LLM answers (RAG)** – Claude answers *only* from retrieved FAQ context to reduce hallucination
-- **Sentiment analysis** – lexicon-based scorer with negation and intensifier handling
-- **Smart escalation** – human request, negative sentiment, or low confidence -> ticket stored in SQLite
-- **Intent detection** – greeting, thanks, goodbye, human request, question
-- **Analytics UI** – confidence, sentiment trend, intent and category per message
-- **Unit tests** with pytest
+## Features
 
-## 🏗️ Architecture
-```mermaid
-flowchart LR
-    U[Customer message] --> I[Intent detection]
-    I -->|small talk / human request| R[Direct reply or ticket]
-    I -->|question| K[TF-IDF retrieval]
-    K --> C{Confidence >= threshold?}
-    C -->|No| T[Create ticket]
-    C -->|Yes| L[LLM answer or top FAQ]
-    U --> S[Sentiment score]
-    S -->|very negative| T
-    L --> A[Reply + insights]
-    T --> A
-```
+- TF-IDF FAQ retrieval and top-match confidence score.
+- Optional context-grounded Anthropic response generation.
+- Rule-based intent detection and lexicon sentiment scoring.
+- Human escalation and persistent SQLite ticket storage.
+- Streamlit chat interface and conversation-insights panel.
+- Pytest unit tests.
 
-## 📁 Project structure
-```
-ai-customer-support-assistant/
-├── app.py                  # Streamlit chat UI
+## Project structure
+
+This repository currently uses a **flat root-level layout**:
+
+```text
+.
+├── app.py
+├── assistant.py
+├── config.py
+├── env.example
+├── faqs.json
+├── intent.py
+├── knowledge_base.py
+├── llm.py
+├── sentiment.py
+├── tickets.py
+├── test_assistant.py
 ├── requirements.txt
-├── .env.example            # copy to .env (optional API key)
-├── data/
-│   └── faqs.json           # knowledge base (edit/extend this!)
-├── src/
-│   ├── config.py           # thresholds, paths, model name
-│   ├── knowledge_base.py   # TF-IDF retrieval
-│   ├── intent.py           # rule-based intents
-│   ├── sentiment.py        # lexicon sentiment scorer
-│   ├── llm.py              # optional Claude integration
-│   ├── tickets.py          # SQLite ticket store
-│   └── assistant.py        # orchestrates everything
-├── tests/
-│   └── test_assistant.py
-└── docs/
-    └── project_report_template.md
+├── project_report_template.md
+├── .gitignore
+└── LICENSE
 ```
 
-## 🚀 Quick start
-```bash
-git clone https://github.com/<your-username>/ai-customer-support-assistant.git
-cd ai-customer-support-assistant
+The SQLite database is created at `data/tickets.db` when the app first writes a ticket.
 
-python -m venv venv
-source venv/bin/activate          # Windows: venv\Scripts\activate
+## Setup (Windows PowerShell)
+
+1. Install Python 3.10 or newer.
+2. Clone the repository and open its folder in PowerShell.
+3. Create and activate a virtual environment:
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+4. Install dependencies:
+
+```powershell
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
 
+5. Start the app:
+
+```powershell
 streamlit run app.py
 ```
-Optional LLM mode: `cp .env.example .env` and set `ANTHROPIC_API_KEY`.
 
-Run tests: `pytest -q`
+Streamlit will print a local URL, usually `http://localhost:8501`.
 
-## 🧪 Try these messages
-| Message | Expected behaviour |
+## Optional Anthropic mode
+
+Copy `env.example` to `.env`, add your API key locally, and restart the app:
+
+```powershell
+Copy-Item env.example .env
+```
+
+Never commit `.env` or expose API keys in screenshots, logs, or source code. The app falls back to FAQ retrieval if the key is absent or the API call fails.
+
+## Run tests
+
+```powershell
+python -m pytest -q
+```
+
+## Example questions
+
+| Customer message | Expected behavior |
 |---|---|
-| "How do I track my order?" | Answers from the orders FAQ |
-| "My payment failed but money was deducted" | Payments FAQ |
-| "Worst service ever, my order is late!!" | Answers + opens a ticket (negative sentiment) |
-| "I want to talk to a human" | Creates a ticket |
-| "What's the weather today?" | Low confidence -> ticket |
+| How do I track my order? | Retrieve the orders FAQ |
+| How long does delivery take? | Retrieve the shipping FAQ |
+| I want to talk to a human | Create a support ticket |
+| What is the airspeed velocity of a swallow? | Escalate if FAQ confidence is below threshold |
 
-## 🔧 Customising
-- Add Q&A pairs to `data/faqs.json` (fields: `id`, `category`, `question`, `answer`, `keywords`).
-- Tune `MIN_CONFIDENCE` and `ESCALATION_SENTIMENT` in `src/config.py`.
+## How it works
 
-## 🗺️ Roadmap
-- [ ] Sentence-embedding retrieval (sentence-transformers / FAISS)
-- [ ] Train a supervised intent classifier on real tickets
-- [ ] Replace lexicon sentiment with a transformer model
-- [ ] FastAPI backend + Docker
-- [ ] Evaluation notebook (precision@k, escalation accuracy)
-- [ ] Admin page to resolve tickets and add FAQs
+1. Detect simple conversational intent.
+2. Search FAQ question, keywords, and answer text with TF-IDF.
+3. Compare the top cosine-similarity score with a configurable threshold.
+4. Return the matching FAQ answer or an optional LLM-generated answer grounded in retrieved FAQ context.
+5. Escalate qualifying conversations into a local SQLite ticket table.
+6. Display recent chat analytics in Streamlit.
 
-## 🛠️ Tech stack
-Python, scikit-learn, pandas, Streamlit, SQLite, Anthropic API (optional), pytest
+## Important limitations
 
-## 👩‍💻 Author
-**Kumari Sanjana** – Final-year CSE student | Aspiring Data / Business Analyst
+- The FAQ content and support policies are illustrative sample data, not policies of a real company.
+- Job/order systems are not connected; the chatbot cannot look up real orders, issue refunds, or contact an agent.
+- Sentiment and intent are rule-based demonstrations, not validated ML classifiers.
+- TF-IDF is lexical retrieval and can miss paraphrases or synonyms.
+- LLM mode sends the customer's message and retrieved FAQ context to Anthropic. Do not enter real personal, payment, or account information.
+- A ticket is stored locally; no human agent is automatically notified.
+- This is an educational prototype, not a production customer-support system.
+
+## Tech stack
+
+Python, Streamlit, scikit-learn, pandas, SQLite, python-dotenv, optional Anthropic API, pytest.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
