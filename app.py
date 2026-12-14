@@ -1,12 +1,12 @@
-"""Streamlit chat UI.  Run with:  streamlit run app.py"""
+"""Streamlit chat UI. Run with: streamlit run app.py"""
 import pandas as pd
 import streamlit as st
 
-from src import config
-from src.assistant import SupportAssistant
-from src.knowledge_base import KnowledgeBase
-from src.llm import LLMClient
-from src.tickets import TicketStore
+import config
+from assistant import SupportAssistant
+from knowledge_base import KnowledgeBase
+from llm import LLMClient
+from tickets import TicketStore
 
 st.set_page_config(page_title="AI Customer Support Assistant", page_icon="🤖", layout="wide")
 
@@ -23,7 +23,6 @@ if "messages" not in st.session_state:
 if "stats" not in st.session_state:
     st.session_state.stats = []
 
-# ---------------- Sidebar ----------------
 with st.sidebar:
     st.title("⚙️ Assistant")
     st.write("**Mode:** " + ("LLM + retrieval (RAG)" if assistant.llm.enabled else "Retrieval only (no API key)"))
@@ -40,25 +39,24 @@ with st.sidebar:
         st.session_state.messages, st.session_state.stats = [], []
         st.rerun()
 
-# ---------------- Main ----------------
 st.title("🤖 AI-Powered Customer Support Assistant")
 chat_col, insight_col = st.columns([2, 1])
 
 with chat_col:
-    for m in st.session_state.messages:
-        with st.chat_message(m["role"]):
-            st.markdown(m["content"])
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
 
     prompt = st.chat_input("Ask about orders, shipping, returns, payments...")
     if prompt:
         history = [{"role": m["role"], "content": m["content"]} for m in st.session_state.messages]
         st.session_state.messages.append({"role": "user", "content": prompt})
-        res = assistant.respond(prompt, history)
-        st.session_state.messages.append({"role": "assistant", "content": res.answer})
+        response = assistant.respond(prompt, history)
+        st.session_state.messages.append({"role": "assistant", "content": response.answer})
         st.session_state.stats.append({
-            "message": prompt, "intent": res.intent, "category": res.category or "-",
-            "confidence": round(res.confidence, 2), "sentiment": round(res.sentiment, 2),
-            "escalated": res.escalated,
+            "message": prompt, "intent": response.intent, "category": response.category or "-",
+            "confidence": round(response.confidence, 2), "sentiment": round(response.sentiment, 2),
+            "escalated": response.escalated,
         })
         st.rerun()
 
