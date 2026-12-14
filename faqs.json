@@ -1,0 +1,248 @@
+[
+  {
+    "id": "faq-001",
+    "category": "orders",
+    "question": "How do I track my order?",
+    "answer": "Open 'My Orders' in your account and click 'Track'. You will also receive a tracking link by email and SMS once the order ships.",
+    "keywords": [
+      "track",
+      "tracking",
+      "order status",
+      "where is my order",
+      "parcel"
+    ]
+  },
+  {
+    "id": "faq-002",
+    "category": "orders",
+    "question": "Can I cancel my order?",
+    "answer": "You can cancel from 'My Orders' before the order is shipped. Once shipped, you can refuse delivery or request a return after it arrives.",
+    "keywords": [
+      "cancel",
+      "cancellation",
+      "stop order"
+    ]
+  },
+  {
+    "id": "faq-003",
+    "category": "orders",
+    "question": "Can I change my delivery address after ordering?",
+    "answer": "The address can be changed from 'My Orders' until the order is packed, usually within 2 hours of placing it. After that, please contact support.",
+    "keywords": [
+      "change address",
+      "wrong address",
+      "edit address"
+    ]
+  },
+  {
+    "id": "faq-004",
+    "category": "shipping",
+    "question": "How long does delivery take?",
+    "answer": "Standard delivery takes 3-7 business days. Express delivery takes 1-2 business days in major cities.",
+    "keywords": [
+      "delivery time",
+      "how long",
+      "shipping time",
+      "when will it arrive"
+    ]
+  },
+  {
+    "id": "faq-005",
+    "category": "shipping",
+    "question": "What are the shipping charges?",
+    "answer": "Shipping is free on orders above Rs. 499. Below that, a flat fee of Rs. 49 applies. Express delivery costs Rs. 99.",
+    "keywords": [
+      "shipping fee",
+      "delivery charge",
+      "free shipping",
+      "cost"
+    ]
+  },
+  {
+    "id": "faq-006",
+    "category": "shipping",
+    "question": "My order is delayed. What should I do?",
+    "answer": "Delays can happen due to weather or high demand. Check the live tracking link first. If there is no update for 48 hours, contact support with your order ID.",
+    "keywords": [
+      "delayed",
+      "late",
+      "not arrived",
+      "stuck"
+    ]
+  },
+  {
+    "id": "faq-007",
+    "category": "returns",
+    "question": "What is your return policy?",
+    "answer": "You can return most items within 10 days of delivery if they are unused and in original packaging. Some items such as innerwear and perishables are non-returnable.",
+    "keywords": [
+      "return",
+      "send back",
+      "exchange",
+      "return policy"
+    ]
+  },
+  {
+    "id": "faq-008",
+    "category": "returns",
+    "question": "How do I get a refund?",
+    "answer": "Refunds are issued to your original payment method within 5-7 business days after we receive and inspect the returned item. Cash on delivery refunds go to your bank account or store wallet.",
+    "keywords": [
+      "refund",
+      "money back",
+      "reimbursement"
+    ]
+  },
+  {
+    "id": "faq-009",
+    "category": "returns",
+    "question": "I received a damaged or wrong item. What now?",
+    "answer": "We're sorry about that. Go to 'My Orders', choose 'Report an issue' and upload a photo within 48 hours of delivery. We will arrange a free pickup and send a replacement or refund.",
+    "keywords": [
+      "damaged",
+      "broken",
+      "wrong item",
+      "defective",
+      "faulty"
+    ]
+  },
+  {
+    "id": "faq-010",
+    "category": "payments",
+    "question": "Which payment methods do you accept?",
+    "answer": "We accept UPI, credit and debit cards, net banking, popular wallets and cash on delivery for orders up to Rs. 10,000.",
+    "keywords": [
+      "payment",
+      "pay",
+      "upi",
+      "card",
+      "cod",
+      "cash on delivery"
+    ]
+  },
+  {
+    "id": "faq-011",
+    "category": "payments",
+    "question": "My payment failed but money was deducted.",
+    "answer": "Do not worry. Amounts deducted for failed payments are automatically reversed by your bank within 5-7 business days. If not, share your transaction ID with support.",
+    "keywords": [
+      "payment failed",
+      "deducted",
+      "debited",
+      "transaction failed",
+      "double charged"
+    ]
+  },
+  {
+    "id": "faq-012",
+    "category": "payments",
+    "question": "How do I use a coupon or promo code?",
+    "answer": "Enter the code in the 'Apply coupon' box at checkout. Only one coupon can be used per order, and it must meet the minimum cart value.",
+    "keywords": [
+      "coupon",
+      "promo",
+      "discount",
+      "voucher",
+      "offer code"
+    ]
+  },
+  {
+    "id": "faq-013",
+    "category": "account",
+    "question": "How do I reset my password?",
+    "answer": "Click 'Forgot password' on the login page, enter your registered email or phone number, and follow the OTP or link sent to you.",
+    "keywords": [
+      "password",
+      "forgot password",
+      "reset",
+      "login problem",
+      "cannot login"
+    ]
+  },
+  {
+    "id": "faq-014",
+    "category": "account",
+    "question": "How do I update my email or phone number?",
+    "answer": "Go to Account > Profile, edit the details and verify with an OTP sent to the new email or number.",
+    "keywords": [
+      "update email",
+      "change phone",
+      "edit profile",
+      "change number"
+    ]
+  },
+  {
+    "id": "faq-015",
+    "category": "account",
+    "question": "How do I delete my account?",
+    "answer": "Go to Account > Settings > Delete account. Your personal data is removed within 30 days, except records we must keep for legal reasons.",
+    "keywords": [
+      "delete account",
+      "close account",
+      "deactivate"
+    ]
+  },
+  {
+    "id": "faq-016",
+    "category": "products",
+    "question": "Is the product covered by warranty?",
+    "answer": "Electronics come with a 1-year manufacturer warranty. Keep your invoice; you can raise a warranty claim from 'My Orders'.",
+    "keywords": [
+      "warranty",
+      "guarantee",
+      "repair",
+      "service centre"
+    ]
+  },
+  {
+    "id": "faq-017",
+    "category": "products",
+    "question": "How do I know if a product is in stock?",
+    "answer": "The product page shows 'In stock' or 'Out of stock'. Click 'Notify me' on out-of-stock items and we will email you when it is back.",
+    "keywords": [
+      "stock",
+      "available",
+      "availability",
+      "out of stock",
+      "restock"
+    ]
+  },
+  {
+    "id": "faq-018",
+    "category": "support",
+    "question": "What are your customer support hours?",
+    "answer": "Our support team is available from 9 AM to 9 PM IST, Monday to Saturday. This assistant is available 24/7.",
+    "keywords": [
+      "support hours",
+      "contact",
+      "working hours",
+      "phone number",
+      "call"
+    ]
+  },
+  {
+    "id": "faq-019",
+    "category": "technical",
+    "question": "The app or website is not working.",
+    "answer": "Try refreshing the page, clearing cache, or updating the app to the latest version. If the problem continues, send us a screenshot and your device details.",
+    "keywords": [
+      "app crash",
+      "website down",
+      "not loading",
+      "error",
+      "bug"
+    ]
+  },
+  {
+    "id": "faq-020",
+    "category": "technical",
+    "question": "How do I enable order notifications?",
+    "answer": "Go to Account > Notifications and turn on SMS, email or push alerts for order updates and offers.",
+    "keywords": [
+      "notifications",
+      "alerts",
+      "sms",
+      "push"
+    ]
+  }
+]
